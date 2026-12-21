@@ -222,8 +222,11 @@ class MQTTClient:
                 self.output_data["windSpeed"] = data["wind_avg_m_s"]
             if "wind_max_m_s" in data and data["wind_max_m_s"] is not None:
                 self.output_data["windGust"] = data["wind_max_m_s"]
-            if "uv" in data and data["uv"] is not None:
-                self.output_data["UV"] = data["uv"]/10
+            uv = data.get("uvi")
+            if uv is None:
+                uv = data.get("uv")
+            if uv is not None:
+                self.output_data["UV"] = uv / 10
             if "rssi" in data and data["rssi"] is not None:
                 self.output_data["outRSSI"] = data["rssi"]
             if "snr" in data and data["snr"] is not None:
